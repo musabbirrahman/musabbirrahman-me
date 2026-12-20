@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthorBioBox from '../../components/AuthorBioBox.astro';
+import { AUTHOR_REF, DEFAULT_IMAGE_URL, SITE_URL } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draftReview);
+  return posts.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const isoDate = entry.data.publishedDate.toISOString().split('T')[0];
+const postUrl = `${SITE_URL}/writing/${entry.id}`;
+const pageTitle = `${entry.data.title} — Musabbir Rahman`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: isoDate,
+  url: postUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': postUrl,
+  },
+  image: DEFAULT_IMAGE_URL,
+  author: AUTHOR_REF,
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={entry.data.description}
+  pathname={`/writing/${entry.id}`}
+  ogType="article"
+  publishedTime={isoDate}
+  jsonLd={jsonLd}
+>
+  <article class="container">
+    <a class="back-link" href="/writing">← Back to writing</a>
+    <header class="page-header">
+      <p class="page-meta">
+        <time datetime={isoDate}>{entry.data.displayDate}</time>
+      </p>
+      <h1>{entry.data.title}</h1>
+      <p class="page-lead">{entry.data.description}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <AuthorBioBox />
+  </article>
+</BaseLayout>

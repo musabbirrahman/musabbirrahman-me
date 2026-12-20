@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  DEFAULT_IMAGE_ALT,
+  DEFAULT_IMAGE_PATH,
+  DEV_URL,
+  IDENTITY_SENTENCE,
+  PERSON_DESCRIPTION,
+  PERSON_ENTITY,
+  PROFILE_LINKS,
+  SELECTED_LIVE_LINKS,
+  SHORT_BIO,
+  SITE_URL,
+} from '../data/site';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draftReview))
+  .sort(
+    (a, b) =>
+      b.data.publishedDate.getTime() - a.data.publishedDate.getTime() ||
+      a.data.order - b.data.order,
+  )
+  .slice(0, 3);
+
+const title = 'Musabbir Rahman — Biography, Writing & Founder of GolpoNeer';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: SITE_URL,
+  name: title,
+  description: PERSON_DESCRIPTION,
+  mainEntity: PERSON_ENTITY,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={PERSON_DESCRIPTION}
+  pathname="/"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <section class="identity-hero" aria-label="Identity">
+      <img
+        class="identity-avatar"
+        src={DEFAULT_IMAGE_PATH}
+        alt={DEFAULT_IMAGE_ALT}
+        width="124"
+        height="124"
+      />
+      <div>
+        <h1>Musabbir Rahman</h1>
+        <p class="identity-sentence">{IDENTITY_SENTENCE}</p>
+        <p class="identity-summary">{SHORT_BIO}</p>
+        <div class="inline-cta-row">
+          <a href="/about">Read full biography →</a>
+          <a href="/now">What I'm doing now →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="selected-links-heading">
+      <div class="section-header">
+        <h2 id="selected-links-heading">Selected live work</h2>
+      </div>
+      <div class="links-grid">
+        {SELECTED_LIVE_LINKS.map((item) => (
+          <a
+            class="link-card"
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-card-title">{item.title}</span>
+            <span class="link-card-domain">{item.domain} ↗</span>
+            <p class="link-card-summary">{item.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="latest-writing-heading">
+      <div class="section-header">
+        <h2 id="latest-writing-heading">Latest writing</h2>
+        <a class="section-more" href="/writing">All writing →</a>
+      </div>
+      {posts.length > 0 ? (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li class="post-list-item">
+              <div class="post-list-meta">{post.data.displayDate}</div>
+              <h3 class="post-list-title">
+                <a href={`/writing/${post.id}`}>{post.data.title}</a>
+              </h3>
+              <p class="post-list-desc">{post.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="post-list-empty">
+          Build notes and essays are being prepared and will be published soon.
+        </p>
+      )}
+    </section>
+
+    <section class="home-section" aria-labelledby="profiles-heading">
+      <div class="section-header">
+        <h2 id="profiles-heading">Profiles</h2>
+      </div>
+      <ul class="profile-row">
+        {PROFILE_LINKS.map((link) => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <aside class="hire-line" aria-label="Hiring information">
+        <p>
+          Looking to hire me? Visit{' '}
+          <a href={DEV_URL} target="_blank" rel="noopener noreferrer">
+            musabbirrahman.dev
+          </a>
+        </p>
+      </aside>
+    </section>
+  </div>
+</BaseLayout>

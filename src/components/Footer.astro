@@ -1,0 +1,27 @@
+---
+import { DEV_URL, IDENTITY_SENTENCE, PROFILE_LINKS } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-identity">{IDENTITY_SENTENCE}</p>
+    <ul class="footer-links" aria-label="Profiles and links">
+      {PROFILE_LINKS.map((link) => (
+        <li>
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={DEV_URL} target="_blank" rel="noopener noreferrer">
+          Portfolio
+        </a>
+      </li>
+      <li>
+        <a href="/rss.xml">RSS</a>
+      </li>
+    </ul>
+    <p class="footer-copy">© Musabbir Rahman</p>
+  </div>
+</footer>

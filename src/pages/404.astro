@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Page Not Found — Musabbir Rahman';
+const description =
+  'The requested page could not be found on musabbirrahman.me.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname="/404"
+  noindex={true}
+>
+  <div class="container">
+    <header class="page-header">
+      <p class="page-meta">404</p>
+      <h1>Page not found</h1>
+      <p class="page-lead">
+        That address does not exist on this site. You can head back to one of
+        the main pages below.
+      </p>
+    </header>
+
+    <div class="prose">
+      <ul class="clean-list">
+        <li>
+          <a href="/">Home</a> — identity summary, selected live work, and latest writing.
+        </li>
+        <li>
+          <a href="/about">About</a> — full biography, verified timeline, and Q&amp;A.
+        </li>
+        <li>
+          <a href="/writing">Writing</a> — build notes and essays.
+        </li>
+        <li>
+          <a href="/now">Now</a> — current focus (updated December 2026).
+        </li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

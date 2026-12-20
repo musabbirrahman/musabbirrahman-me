@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  DEV_URL,
+  GOLPONEER_URL,
+  IDENTITY_SENTENCE,
+  PERSON_ENTITY,
+  SITE_URL,
+  SWEET_CRAVINGS_URL,
+} from '../data/site';
+
+const title = 'About Musabbir Rahman — Biography & Timeline';
+const description =
+  'Full biography, verified timeline, education, interests, and plain-text answers about Musabbir Rahman, founder of GolpoNeer from Jamalpur, Bangladesh.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: `${SITE_URL}/about`,
+  name: title,
+  description,
+  mainEntity: PERSON_ENTITY,
+};
+
+const timeline = [
+  {
+    date: '2023',
+    text: 'Passed SSC in Science from Bangabandhu Ideal School (Mymensingh Board).',
+  },
+  {
+    date: '2025',
+    text: 'Completed HSC from Ghatail Cantonment Public School & College.',
+  },
+  {
+    date: '2026',
+    text: 'Began B.Sc. in Computer Science & Engineering (CSE 18th batch), first-year student.',
+  },
+  {
+    date: 'Nov 2026',
+    text: 'GolpoNeer Wave 2 launched (4 Nov 2026); Sweet Cravings ordering site went live; began a year of full-time building and freelancing while remaining enrolled.',
+  },
+  {
+    date: 'Dec 2026',
+    text: 'GolpoNeer bilingual guide pages shipped; Fiverr gig (musabbir_dev) went live; portfolio moved to musabbirrahman.dev; selected for Unity Spark closed beta; Stormrider and Last Platform published; identity sentence locked across profiles.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname="/about"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="page-header">
+      <h1>About Musabbir Rahman</h1>
+      <p class="page-lead">{IDENTITY_SENTENCE}</p>
+    </header>
+
+    <div class="prose">
+      <section class="prose-section" aria-labelledby="origin-heading">
+        <h2 id="origin-heading">How I started building</h2>
+        <p>
+          I was interested in technology from class 8, and after class 9 I
+          decided I would study computer science. I first tried coding on a
+          mobile phone — JavaScript and Python — and started fully after my HSC,
+          when I got my first laptop. I learned from YouTube and a Programming
+          Hero course I started, then C from Apna
+          College and C++ for competitive programming. That foundation, with
+          JavaScript and React, is what helps me build with AI today: I
+          understand what the code is doing, so I can direct it, test it, and
+          take responsibility for what ships.
+        </p>
+      </section>
+
+      <section class="prose-section" aria-labelledby="stories-heading">
+        <h2 id="stories-heading">Why stories — how GolpoNeer began</h2>
+        <p>
+          Stories came before code. My grandfather used to tell me stories when
+          I was a child, and from then I was hooked. Outside textbooks, I always
+          read — Bangla and English stories, children's stories,
+          whatever books I could get, in every class. Anime in class 6 and 7
+          pulled me deeper, and I was always telling stories to my close friends
+          and cousins. A few years ago I started reading novels and decided I
+          would write too. I had a zombie story in my head since childhood; when
+          I started writing it, I had no way to publish it without hassle — so I
+          built one myself. That became GolpoNeer.
+        </p>
+        <p>
+          Today, <a href={GOLPONEER_URL} target="_blank" rel="noopener noreferrer">GolpoNeer</a>{' '}
+          is a free bilingual story platform with 45+ Bangla and English stories
+          and reader guides. Readers read and writers publish for free, with no
+          locked chapters. Wave 2 launched on 4 November 2026, followed by
+          dedicated bilingual book and character guide pages in December 2026.
+        </p>
+      </section>
+
+      <section class="prose-section" aria-labelledby="method-heading">
+        <h2 id="method-heading">How I build &amp; live work</h2>
+        <p>
+          I am an AI-assisted independent builder — not someone who claims to
+          hand-code every line alone. I direct what gets built, test it,
+          publish it, operate it, and hand-verify every release before it goes
+          live.
+        </p>
+        <ul>
+          <li>
+            <strong>GolpoNeer</strong> (<a href={GOLPONEER_URL} target="_blank" rel="noopener noreferrer">golponeer.com</a>)
+            — free bilingual Bangla and English story platform and reader guides.
+          </li>
+          <li>
+            <strong>Sweet Cravings</strong> (<a href={SWEET_CRAVINGS_URL} target="_blank" rel="noopener noreferrer">sweetcravingsrajshahi.com</a>)
+            — ordering website for a real homemade dessert shop in Rajshahi, live since November 2026.
+          </li>
+          <li>
+            <strong>Portfolio &amp; client work</strong> — professional portfolio at{' '}
+            <a href={DEV_URL} target="_blank" rel="noopener noreferrer">musabbirrahman.dev</a>,
+            with website work offered on Fiverr (<code>musabbir_dev</code>) since December 2026.
+          </li>
+          <li>
+            <strong>Games</strong> — selected for the Unity Spark closed beta in December 2026,
+            and published <em>Stormrider</em> (a dragon-flight game) and <em>Last Platform</em>{' '}
+            (a solo arcade game on floating hexagonal platforms) in December 2026.
+          </li>
+        </ul>
+      </section>
+
+      <section class="prose-section" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education &amp; certificates</h2>
+        <p>
+          I studied at Lighthouse Lab School and College and took my SSC exam
+          in science from Bangabandhu Ideal School (Mymensingh Board) in 2023.
+          I attended Ghatail Cantonment Public School &amp; College for
+          intermediate studies and completed my HSC in 2025. I am a first-year
+          CSE student (18th batch), still enrolled, and in November 2026 I chose
+          a year of full-time building and freelancing.
+        </p>
+        <h3>Certificates</h3>
+        <ul>
+          <li>React — Coursera</li>
+          <li>Web Development Fundamentals — IBM SkillsBuild</li>
+        </ul>
+      </section>
+
+      <section class="prose-section" aria-labelledby="interests-heading">
+        <h2 id="interests-heading">Interests &amp; outside of code</h2>
+        <p>
+          I am a self-described introvert who enjoys mathematics and dislikes
+          physics. Outside building websites, I spend my time with stories and
+          sport:
+        </p>
+        <ul>
+          <li>
+            <strong>Reading:</strong> Web novels generally — <em>Lord of the Mysteries</em> is my
+            favourite so far, and I have also read <em>Shadow Slave</em>.
+          </li>
+          <li>
+            <strong>Watching:</strong> All types of K-drama and C-drama, plus movies and anime generally.
+          </li>
+          <li>
+            <strong>Football:</strong> Barcelona and Inter Miami because of Lionel Messi, and Argentina.
+          </li>
+        </ul>
+      </section>
+
+      <section class="prose-section" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">Timeline</h2>
+        <ol class="timeline">
+          {timeline.map((item) => (
+            <li class="timeline-item">
+              <span class="timeline-date">{item.date}</span>
+              <span class="timeline-body">{item.text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="prose-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Quick answers</h2>
+
+        <div class="faq-item">
+          <h3>Who is Musabbir Rahman?</h3>
+          <p>
+            A web developer and independent builder based in Jamalpur, Bangladesh,
+            and the founder of GolpoNeer, a calm, free home for Bangla and English
+            stories.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>What is GolpoNeer?</h3>
+          <p>
+            A free bilingual platform where readers read and writers publish Bangla
+            and English stories, with no locked chapters.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Where is his portfolio?</h3>
+          <p>
+            <a href={DEV_URL} target="_blank" rel="noopener noreferrer">musabbirrahman.dev</a>.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How does he build?</h3>
+          <p>
+            AI-assisted and hand-verified: he directs, tests, publishes, and
+            operates what he ships, and takes responsibility for it.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

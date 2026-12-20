@@ -1,0 +1,29 @@
+---
+import {
+  DEFAULT_IMAGE_ALT,
+  DEFAULT_IMAGE_PATH,
+  DEV_URL,
+  IDENTITY_SENTENCE,
+} from '../data/site';
+---
+
+<aside class="author-box" aria-label="About the author">
+  <img
+    class="author-box-avatar"
+    src={DEFAULT_IMAGE_PATH}
+    alt={DEFAULT_IMAGE_ALT}
+    width="68"
+    height="68"
+    loading="lazy"
+  />
+  <div>
+    <p class="author-box-title">About the author</p>
+    <p class="author-box-bio">{IDENTITY_SENTENCE}</p>
+    <div class="author-box-links">
+      <a href={DEV_URL} target="_blank" rel="noopener noreferrer">
+        Portfolio (musabbirrahman.dev) <span aria-hidden="true">↗</span>
+      </a>
+      <a href="/about">Full biography</a>
+    </div>
+  </div>
+</aside>

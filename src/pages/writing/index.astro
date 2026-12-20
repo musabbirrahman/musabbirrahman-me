@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DEV_URL, SITE_URL } from '../../data/site';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draftReview))
+  .sort(
+    (a, b) =>
+      b.data.publishedDate.getTime() - a.data.publishedDate.getTime() ||
+      a.data.order - b.data.order,
+  );
+
+const title = 'Writing & Build Notes — Musabbir Rahman';
+const description =
+  'Notes on building GolpoNeer, moving to musabbirrahman.dev, and shipping calm, free websites from Jamalpur, Bangladesh.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  url: `${SITE_URL}/writing`,
+  name: title,
+  description,
+  author: {
+    '@id': `${DEV_URL}/#person`,
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname="/writing"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="page-header">
+      <h1>Writing &amp; Build Notes</h1>
+      <p class="page-lead">
+        Short notes on building GolpoNeer, keeping a clear identity online, and
+        shipping small projects carefully. Subscribe via{' '}
+        <a href="/rss.xml">RSS</a>.
+      </p>
+    </header>
+
+    {posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-list-item">
+            <div class="post-list-meta">{post.data.displayDate}</div>
+            <h2 class="post-list-title">
+              <a href={`/writing/${post.id}`}>{post.data.title}</a>
+            </h2>
+            <p class="post-list-desc">{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="post-list-empty">
+        Essays and build notes are currently in review and will appear here once published.
+      </p>
+    )}
+  </div>
+</BaseLayout>

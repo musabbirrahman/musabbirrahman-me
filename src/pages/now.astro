@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DEV_URL, GOLPONEER_URL, SITE_URL } from '../data/site';
+
+const title = 'Now — Musabbir Rahman';
+const description =
+  'What Musabbir Rahman is focused on right now in December 2026: building GolpoNeer, freelancing, DSA practice, and future study plans.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: `${SITE_URL}/now`,
+  name: title,
+  description,
+  about: {
+    '@id': `${DEV_URL}/#person`,
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname="/now"
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <header class="page-header">
+      <p class="page-meta">Updated December 2026</p>
+      <h1>Now</h1>
+      <p class="page-lead">
+        A short snapshot of what I am focused on from Jamalpur, Bangladesh.
+      </p>
+    </header>
+
+    <div class="prose">
+      <section class="prose-section" aria-label="Current focus">
+        <ul>
+          <li>
+            <strong>One-year full-time building and freelancing test:</strong>{' '}
+            I remain enrolled as a first-year CSE student (18th batch) and chose
+            to spend a year starting November 2026 testing full-time independent
+            building and freelance website work.
+          </li>
+          <li>
+            <strong>Growing GolpoNeer guides:</strong> Expanding the bilingual
+            Bangla and English book and character guides on{' '}
+            <a href={GOLPONEER_URL} target="_blank" rel="noopener noreferrer">
+              golponeer.com
+            </a>{' '}
+            so readers can discover classic stories easily, with no locked
+            chapters.
+          </li>
+          <li>
+            <strong>Fiverr website work:</strong> Taking on website builds
+            through Fiverr (<code>musabbir_dev</code>) alongside my portfolio at{' '}
+            <a href={DEV_URL} target="_blank" rel="noopener noreferrer">
+              musabbirrahman.dev
+            </a>
+            .
+          </li>
+          <li>
+            <strong>DSA practice (C/C++):</strong> Working steadily through data
+            structures and algorithms in C and C++ to keep sharpening the
+            fundamentals behind everything I build.
+          </li>
+          <li>
+            <strong>Future study interest:</strong> Interested in a 2027 Chinese
+            Government Scholarship for an English-taught bachelor's degree.
+          </li>
+          <li>
+            <strong>Building this biography site:</strong> Setting up{' '}
+            <code>musabbirrahman.me</code> as a calm home for my biography,
+            timeline, current focus, and build notes, kept distinct from my
+            professional portfolio on <code>.dev</code>.
+          </li>
+        </ul>
+      </section>
+
+      <p>
+        Want the fuller picture? Read my <a href="/about">biography and timeline</a>{' '}
+        or browse recent <a href="/writing">writing &amp; build notes</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
