@@ -36,6 +36,8 @@ export const PROFILE_LINKS = [
 export const SAME_AS_URLS = [
   SITE_URL,
   ...PROFILE_LINKS.map((link) => link.href),
+  DEV_URL,
+  'https://golponeer.com/authors/golponeer',
 ];
 
 export const PERSON_ENTITY = {
